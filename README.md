@@ -16,9 +16,9 @@ Debian, Ubuntu and their derivatives:
 sudo apt install ./reelx_<version>_amd64.deb
 ```
 
-This installs the app to `/opt/reelx` with a menu entry and a `reelx` command, and pulls in the libraries it needs (GTK 3, GLib, libmpv). Export and media analysis use the system `ffmpeg`, which apt installs as a recommended package.
+This installs the app to `/opt/reelx` with a menu entry and a `reelx` command, and pulls in the libraries it needs (GTK 3, GLib, libmpv, json-glib). Export and media analysis use the system `ffmpeg`, which apt installs as a recommended package.
 
-Other distributions: unpack `Reelx-<version>-linux-x64.tar.gz` and run `reelx_editor_app` in the folder. Install GTK 3, libmpv and ffmpeg with your package manager first.
+Other distributions: unpack `Reelx-<version>-linux-x64.tar.gz` and run `reelx_editor_app` in the folder. Install GTK 3, libmpv, json-glib and ffmpeg with your package manager first.
 
 ## Windows
 
