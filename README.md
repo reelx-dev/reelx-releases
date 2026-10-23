@@ -1,6 +1,6 @@
 # Reelx downloads
 
-Desktop builds of the Reelx video editor. Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version, a `.sha256` file for each, and `build-info.json` (version, build number and the source commits it was built from). This repository holds no source code; the editor's source is at [reelx-dev/reelx_editor](https://github.com/reelx-dev/reelx_editor).
+Desktop builds of the Reelx video editor, for members of the reelx-dev organisation (this repository is private). Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version, a `.sha256` file for each, and `build-info.json` (version, build number and the source commits it was built from). This repository holds no source code; the editor's source is at [reelx-dev/reelx_editor](https://github.com/reelx-dev/reelx_editor).
 
 The phone apps come from Google Play and TestFlight, not from here.
 
