@@ -1,39 +1,36 @@
 # Reelx downloads
 
-Desktop builds of the Reelx video editor, for members of the reelx-dev organisation (this repository is private). Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version, a `.sha256` file for each, and `build-info.json` (version, build number and the source commits it was built from). This repository holds no source code; the editor's source is at [reelx-dev/reelx_editor](https://github.com/reelx-dev/reelx_editor).
+Desktop builds of the Reelx video editor. Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version, a `.sha256` file for each, and `build-info.json`. This repository holds no source code.
 
-The phone apps come from Google Play and TestFlight, not from here.
+The phone apps come from the App Store and Google Play.
 
 ## macOS
 
-Download `Reelx-<version>-macos.dmg`, open it and drag **Reelx** to **Applications**. The app is signed with a Developer ID and notarized by Apple, so it opens without a warning. The on-device assistant needs an Apple silicon Mac; everything else also runs on Intel Macs.
+Download `Reelx-<version>-macos.dmg`, open it and drag **Reelx** to **Applications**. The app is signed with a Developer ID and notarized by Apple, so it opens without a warning. Requires macOS 12 or later; the on-device assistant needs an Apple silicon Mac.
 
 ## Linux (x64)
 
-Debian, Ubuntu and their derivatives:
+Ubuntu 24.04, Debian 13 or newer:
 
 ```sh
 sudo apt install ./reelx_<version>_amd64.deb
 ```
 
-This installs the app to `/opt/reelx` with a menu entry and a `reelx` command, and pulls in the libraries it needs (GTK 3, GLib, libmpv, json-glib). Export and media analysis use the system `ffmpeg`, which apt installs as a recommended package.
+This installs the app to `/opt/reelx` with a menu entry and a `reelx` command, and pulls in the libraries it needs. Reelx ships its own FFmpeg (LGPL). For H.264 export without an NVIDIA GPU, Reelx offers to download Cisco's OpenH264 the first time you export.
 
-Other distributions: unpack `Reelx-<version>-linux-x64.tar.gz` and run `reelx_editor_app` in the folder. Install GTK 3, libmpv, json-glib and ffmpeg with your package manager first.
-
-## Windows (x64)
-
-Download `Reelx-<version>-windows-x64-setup.exe` and run it. It installs for your user only (no administrator rights) with a Start menu entry. The installer isn't code-signed yet, so Windows SmartScreen shows "Windows protected your PC" the first time: choose **More info**, then **Run anyway**.
-
-Without installing: unpack `Reelx-<version>-windows-x64.zip` and run `reelx_editor_app.exe`. Export and media analysis use `ffmpeg` on `PATH` (for example `winget install Gyan.FFmpeg`).
+Other distributions: unpack `Reelx-<version>-linux-x64.tar.gz` and run `reelx_editor_app` in the folder.
 
 ## Checking a download
 
 ```sh
 shasum -a 256 -c Reelx-<version>-macos.dmg.sha256      # macOS
 sha256sum -c reelx_<version>_amd64.deb.sha256           # Linux
-certutil -hashfile Reelx-<version>-windows-x64-setup.exe SHA256   # Windows: compare with the .sha256 file
 ```
 
-## Updates
+## Licences
 
-Fixes that change only the app's Dart code reach installed apps on their own: the app downloads them in the background and uses them from the next launch. Anything else comes as a new release here.
+Third-party notices ship inside each package (`THIRD_PARTY_NOTICES.md`) and in the app's Licenses page, including FFmpeg (LGPL) with its source and build details.
+
+## Support
+
+https://reelx.dev/support/ — support@reelx.dev
