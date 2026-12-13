@@ -40,6 +40,8 @@ The installer is not code-signed yet, so the first time you run it Windows may s
 
 `Reelx-<version>-windows-x64.zip` holds the same app without the installer: unpack it to a folder of your own and run `reelx_editor_app.exe`. Reelx ships its own FFmpeg (LGPL) and the Visual C++ runtime it needs.
 
+Reelx installed with the installer updates itself: new versions download in the background and install when you quit (or choose **Update** in the window's corner, then **Restart to update**). You can turn this off in **Settings › General › Automatic updates**. The `.zip` doesn't update itself: when a new version is out, its **Update** button opens this page.
+
 ## Checking a download
 
 ```sh
