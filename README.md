@@ -30,11 +30,28 @@ Then unpack `Reelx-<version>-linux-x64.tar.gz` and run `reelx_editor_app` in the
 
 Other distributions: glibc 2.38 or newer and GCC 13's libstdc++ (Fedora 39, Arch and openSUSE Tumbleweed have them), then install your distribution's packages for GTK 3, libmpv (mpv's library), OpenGL ES and EGL (Mesa), json-glib, libsecret, GStreamer with its base and good plugins, PulseAudio's client library (or PipeWire's PulseAudio support), libxcb, zlib and bzip2.
 
+## Windows (x64)
+
+Windows 10 or 11, 64-bit.
+
+Download `Reelx-<version>-windows-x64-setup.exe` and run it. It installs Reelx for your user only (in `%LOCALAPPDATA%\Programs\Reelx`), without asking for administrator rights, and adds it to the Start menu. Uninstall it from **Settings › Apps**.
+
+The installer is not code-signed yet, so the first time you run it Windows may show **"Windows protected your PC"** (SmartScreen). Check the file first (below), then choose **More info** and **Run anyway**. If your browser keeps the download blocked, open its downloads list and choose **Keep**.
+
+`Reelx-<version>-windows-x64.zip` holds the same app without the installer: unpack it to a folder of your own and run `reelx_editor_app.exe`. Reelx ships its own FFmpeg (LGPL) and the Visual C++ runtime it needs.
+
 ## Checking a download
 
 ```sh
 shasum -a 256 -c Reelx-<version>-macos.dmg.sha256      # macOS
 sha256sum -c reelx_<version>_amd64.deb.sha256           # Linux
+```
+
+On Windows, in PowerShell, compare the hash with the one in the `.sha256` file (or the release's SHA-256 table):
+
+```powershell
+(Get-FileHash .\Reelx-<version>-windows-x64-setup.exe -Algorithm SHA256).Hash
+Get-Content .\Reelx-<version>-windows-x64-setup.exe.sha256
 ```
 
 ## Licences
