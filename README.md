@@ -1,6 +1,8 @@
 # Reelx downloads
 
-Desktop builds of the Reelx video editor. Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version and a `.sha256` file for each. This repository holds no source code.
+Download Reelx for Windows only from the [Microsoft Store](https://apps.microsoft.com/detail/9PK1GH9CC1X1).
+
+This repository distributes Reelx for macOS and Linux. Each [release](https://github.com/reelx-dev/reelx-releases/releases) holds the files for one version and a `.sha256` file for each. This repository holds no source code.
 
 Reelx is also on the [App Store](https://apps.apple.com/app/id6826476530), [Google Play](https://play.google.com/store/apps/details?id=com.reelx.editor) and the [Snap Store](https://snapcraft.io/reelx).
 
@@ -32,15 +34,9 @@ Other distributions: glibc 2.38 or newer and GCC 13's libstdc++ (Fedora 39, Arch
 
 ## Windows (x64)
 
-Windows 10 or 11, 64-bit.
+On 64-bit Windows 10 or 11, open [Reelx in the Microsoft Store](https://apps.microsoft.com/detail/9PK1GH9CC1X1) and select **Get** or **Install**.
 
-Download `Reelx-<version>-windows-x64-setup.exe` and run it. It installs Reelx for your user only (in `%LOCALAPPDATA%\Programs\Reelx`), without asking for administrator rights, and adds it to the Start menu. Uninstall it from **Settings › Apps**.
-
-The installer is not code-signed yet, so the first time you run it Windows may show **"Windows protected your PC"** (SmartScreen). Check the file first (below), then choose **More info** and **Run anyway**. If your browser keeps the download blocked, open its downloads list and choose **Keep**.
-
-`Reelx-<version>-windows-x64.zip` holds the same app without the installer: unpack it to a folder of your own and run `reelx_editor_app.exe`. Reelx ships its own FFmpeg (LGPL) and the Visual C++ runtime it needs.
-
-Reelx installed with the installer updates itself: new versions download in the background and install when you quit (or choose **Update** in the window's corner, then **Restart to update**). You can turn this off in **Settings › General › Automatic updates**. The `.zip` doesn't update itself: when a new version is out, its **Update** button opens this page.
+If you previously installed Reelx from GitHub, switch to the Microsoft Store version for future updates. Older GitHub releases may still list Windows files.
 
 ## Checking a download
 
@@ -48,15 +44,6 @@ Reelx installed with the installer updates itself: new versions download in the 
 shasum -a 256 -c Reelx-<version>-macos.dmg.sha256      # macOS
 sha256sum -c reelx_<version>_amd64.deb.sha256           # Linux
 ```
-
-On Windows, in PowerShell, compare the hash with the one in the `.sha256` file (or the release's SHA-256 table):
-
-```powershell
-(Get-FileHash .\Reelx-<version>-windows-x64-setup.exe -Algorithm SHA256).Hash
-Get-Content .\Reelx-<version>-windows-x64-setup.exe.sha256
-```
-
-## Licences
 
 Third-party notices ship inside each package (`THIRD_PARTY_NOTICES.md`) and in the app's Licenses page, including FFmpeg (LGPL) with its source and build details.
 
